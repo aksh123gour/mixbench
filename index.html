@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mixbench</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1d4ed8">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:#fff;color:#14213d;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;gap:6px;padding:8px;flex-wrap:wrap;background:#1d4ed8;color:#fff;align-items:center}
+button,input,select,textarea,.btn{font:inherit;padding:6px 10px;border:1px solid #9db4e8;border-radius:4px;background:#fff;color:#14213d;cursor:pointer}
+main{flex:1;display:flex;min-height:0}#stage{flex:1;position:relative;background:#777;min-width:0}canvas{position:absolute;touch-action:none}
+#view{width:100%;height:100%;cursor:crosshair}#loupe{right:8px;top:8px;border:3px solid #fff;border-radius:50%;pointer-events:none}
+aside{width:360px;overflow:auto;padding:12px;border-left:1px solid #9db4e8}
+.sw{height:70px;display:flex}.sw div{flex:1}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.dot{width:22px;height:22px;border:1px solid #888;flex:none}h3{margin:14px 0 4px;color:#1d4ed8}textarea{width:100%}
+@media(max-width:800px){main{flex-direction:column}#stage{flex:3}aside{width:auto;flex:2}}
+</style>
+<header><b>Mixbench</b><select id="proj"></select><button id="newP">New project</button>
+<label class="btn">Upload<input type="file" accept="image/*" hidden class="img"></label><label class="btn">Camera<input type="file" accept="image/*" capture="environment" hidden class="img"></label>
+<button id="pan">Pan: off</button><button id="fit">Fit</button><select id="avg"><option value="1">1 px</option><option value="5" selected>5×5 average</option><option value="15">15×15</option></select>
+<button id="lib">My paints</button><button id="exp">Back up</button><label class="btn">Restore<input type="file" id="imp" accept=".json" hidden></label></header>
+<main><div id="stage"><canvas id="view"></canvas><canvas id="loupe" width="150" height="150"></canvas></div><aside id="side"></aside></main>
+<script src="spectral.js"></script><script src="app.js"></script>
+<script>if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js')</script>
